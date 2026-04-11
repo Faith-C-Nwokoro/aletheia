@@ -1,392 +1,492 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Aletheia Finance - The world's first Verifiable AI Trading Infrastructure Layer. Cryptographic proof for every trading decision.">
-        <title>Aletheia Finance - Verifiable AI Trading Infrastructure</title>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aletheia Finance - The world's first Verifiable AI Trading Infrastructure. Cryptographic proof for every trade.">
+    <title>Aletheia Finance — Verifiable AI Trading Infrastructure</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Navigation -->
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <polygon points="14,2 26,24 2,24" stroke="#1F4BFF" stroke-width="1.5" fill="none"/>
+                <polygon points="14,8 22,22 6,22" fill="rgba(31,75,255,.1)" stroke="rgba(31,75,255,.4)" stroke-width=".8"/>
+                <circle cx="14" cy="18" r="1.8" fill="#1F4BFF"/>
+            </svg>
+            <span>Aletheia<span style="color:#1F4BFF">.</span></span>
+        </a>
 
-        <!-- Styles -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="antialiased">
-        <!-- Navigation -->
-        <nav class="fixed top-0 left-0 right-0 z-50 glass" x-data="{ mobileMenuOpen: false }">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-16">
-                    <div class="flex items-center">
-                        <a href="/" class="flex items-center space-x-2">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center glow">
-                                <span class="text-white font-bold text-xl">A</span>
-                            </div>
-                            <span class="text-white font-bold text-xl">Aletheia</span>
-                        </a>
-                    </div>
-                    
-                    <div class="hidden md:flex items-center space-x-8">
-                        <a href="#features" class="text-slate-300 hover:text-white transition-colors">Features</a>
-                        <a href="#how-it-works" class="text-slate-300 hover:text-white transition-colors">How It Works</a>
-                        <a href="#waitlist" class="text-slate-300 hover:text-white transition-colors">Waitlist</a>
-                        <a href="#waitlist" class="px-5 py-2 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-medium hover:opacity-90 transition-opacity">
-                            Join Waitlist
-                        </a>
-                    </div>
+        <div class="nav-links">
+            <a href="#proof">Proof Chain</a>
+            <a href="#engines">Dual Engine</a>
+            <a href="#tech">Architecture</a>
+            <a href="#faq">FAQ</a>
+        </div>
 
-                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                            <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        <div class="nav-btn-wrap" style="display:flex;gap:10px">
+            <a href="https://github.com/MaxCybOps/Aletheia" target="_blank" class="btn-ghost" style="padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:.82rem;font-weight:500;color:rgba(250,250,248,.45);transition:.2s">GitHub ↗</a>
+            <a href="#waitlist" class="nav-btn">Join Waitlist</a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-badge"><span class="badge-dot"></span>Verifiable Finance Infrastructure · Phase 10 Live</div>
+
+    <h1>Let the <em>Math</em><br>do the proving</h1>
+
+    <p class="hero-sub">Cryptographic proof for every AI trade decision. No blind trust. No black boxes. Just mathematics — on-chain, every time.</p>
+
+    <div class="hero-actions">
+        <a href="#waitlist" class="btn-primary">Join Waitlist →</a>
+        <a href="#proof" class="btn-ghost">See the Proof Chain</a>
+    </div>
+
+    <!-- Dashboard Mockup -->
+    <div class="hero-screen">
+        <div class="hero-screen-inner">
+            <div class="screen-bar">
+                <div class="screen-dot" style="background:#FF5F57"></div>
+                <div class="screen-dot" style="background:#FFBC2E"></div>
+                <div class="screen-dot" style="background:#28C840"></div>
+                <div class="screen-bar-title">
+                    Aletheia Dashboard · <span style="color:#2DD4BF">●</span> 0G Testnet
+                </div>
+            </div>
+
+            <div class="screen-body">
+                <!-- Sidebar -->
+                <div class="screen-sidebar">
+                    <div class="sidebar-logo">
+                        <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+                            <polygon points="14,2 26,24 2,24" stroke="#1F4BFF" stroke-width="1.8" fill="none"/>
+                            <circle cx="14" cy="18" r="1.8" fill="#1F4BFF"/>
                         </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Menu -->
-            <div x-show="mobileMenuOpen" x-transition class="md:hidden glass border-t border-white/10">
-                <div class="px-4 py-4 space-y-3">
-                    <a href="#features" class="block text-slate-300 hover:text-white transition-colors">Features</a>
-                    <a href="#how-it-works" class="block text-slate-300 hover:text-white transition-colors">How It Works</a>
-                    <a href="#waitlist" class="block text-slate-300 hover:text-white transition-colors">Waitlist</a>
-                    <a href="#waitlist" class="block px-5 py-2 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-medium text-center">
-                        Join Waitlist
-                    </a>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Hero Section -->
-        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-            <!-- Animated Background -->
-            <div class="absolute inset-0">
-                <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-glow"></div>
-                <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 1.5s;"></div>
-                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl"></div>
-            </div>
-
-            <!-- Grid Pattern -->
-            <div class="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
-
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <div data-animate class="animate-slide-up">
-                    <div class="inline-flex items-center px-4 py-2 rounded-full glass mb-8">
-                        <span class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
-                        <span class="text-sm text-slate-300">Phase 10: Platform Launch</span>
+                        Aletheia
+                    </div>
+                    <div class="sidebar-nav">
+                        <div class="snav-item active"><span class="snav-icon">⬡</span>ZK Proof Chain</div>
+                        <div class="snav-item"><span class="snav-icon">💬</span>Intelligence Chat</div>
+                        <div class="snav-item"><span class="snav-icon">🏦</span>My Vault</div>
+                        <div class="snav-item"><span class="snav-icon">📊</span>Forex Engine</div>
+                        <div class="snav-item"><span class="snav-icon">🛡</span>Advisory Mode</div>
+                        <div class="snav-item"><span class="snav-icon">🏪</span>Marketplace</div>
+                    </div>
+                    <div class="sidebar-section">Network</div>
+                    <div class="sidebar-nav" style="margin-top:8px">
+                        <div class="snav-item"><span class="snav-icon">🔷</span>Ethereum</div>
+                        <div class="snav-item"><span class="snav-icon">🔵</span>Base</div>
+                        <div class="snav-item"><span class="snav-icon">🔵</span>Arbitrum</div>
+                        <div class="snav-item"><span class="snav-icon">⚪</span>0G Testnet</div>
                     </div>
                 </div>
 
-                <h1 data-animate class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 animate-slide-up" style="animation-delay: 0.1s;">
-                    <span class="text-gradient">Verifiable AI Trading</span>
-                    <br>
-                    <span class="text-white">Infrastructure</span>
-                </h1>
-
-                <p data-animate class="text-xl sm:text-2xl text-slate-400 max-w-3xl mx-auto mb-8 animate-slide-up" style="animation-delay: 0.2s;">
-                    The world's first trading platform that provides <span class="text-white font-semibold">cryptographic proof</span> for every single decision your strategy makes. No more blind trust.
-                </p>
-
-                <div data-animate class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-slide-up" style="animation-delay: 0.3s;">
-                    <a href="#waitlist" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary to-accent text-white rounded-xl font-semibold text-lg hover:opacity-90 transition-all glow hover:scale-105">
-                        Join the Waitlist
-                    </a>
-                    <a href="#how-it-works" class="w-full sm:w-auto px-8 py-4 glass text-white rounded-xl font-semibold text-lg hover:bg-white/10 transition-all">
-                        Learn More
-                    </a>
-                </div>
-
-                <!-- Animated Hero Visual -->
-                <div data-animate class="relative max-w-4xl mx-auto animate-slide-up" style="animation-delay: 0.4s;">
-                    <div class="glass rounded-2xl p-8 glow">
-                        <div class="grid grid-cols-3 gap-4">
-                            <div class="glass rounded-xl p-4 animate-float" style="animation-delay: 0s;">
-                                <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                    </svg>
-                                </div>
-                                <h3 class="text-white font-semibold text-sm mb-1">Proof of Source</h3>
-                                <p class="text-slate-400 text-xs">Verified market signals</p>
+                <!-- Main area -->
+                <div class="screen-main">
+                    <div class="screen-tab active" id="tab-proof">
+                        <!-- Stats -->
+                        <div class="stat-row">
+                            <div class="stat-card">
+                                <div class="sc-label"><span class="live-dot"></span>Portfolio</div>
+                                <div class="sc-value">$12,481</div>
+                                <div class="sc-change up">↑ +6.4% today</div>
                             </div>
-                            <div class="glass rounded-xl p-4 animate-float" style="animation-delay: 0.5s;">
-                                <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br from-accent to-cyan-600 flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                                    </svg>
-                                </div>
-                                <h3 class="text-white font-semibold text-sm mb-1">Proof of Inference</h3>
-                                <p class="text-slate-400 text-xs">AI model verification</p>
+                            <div class="stat-card">
+                                <div class="sc-label">ZK Proofs</div>
+                                <div class="sc-value">247</div>
+                                <div class="sc-change" style="color:rgba(250,250,248,.45)">trades verified ✓</div>
                             </div>
-                            <div class="glass rounded-xl p-4 animate-float" style="animation-delay: 1s;">
-                                <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                                    </svg>
+                            <div class="stat-card">
+                                <div class="sc-label">Win Rate</div>
+                                <div class="sc-value">73.4%</div>
+                                <div class="sc-change up">↑ A+/A signals only</div>
+                            </div>
+                        </div>
+
+                        <!-- Proof chain live -->
+                        <div style="font-size:.68rem;color:rgba(250,250,248,.45);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;font-weight:600">
+                            Live Proof Chain — ETH/USD
+                        </div>
+                        <div class="proof-visual">
+                            <div class="pv-step verified">
+                                <div class="pv-num done">✓</div>
+                                <div class="pv-content">
+                                    <div class="pv-title">Proof of Source</div>
+                                    <div class="pv-desc">FVG @ $3,842 — X/Twitter + on-chain confirmed · A+ grade</div>
                                 </div>
-                                <h3 class="text-white font-semibold text-sm mb-1">Proof of Rules</h3>
-                                <p class="text-slate-400 text-xs">Strategy adherence</p>
+                                <span class="pv-badge badge-done">VERIFIED</span>
+                            </div>
+                            <div class="pv-step verified">
+                                <div class="pv-num done">✓</div>
+                                <div class="pv-content">
+                                    <div class="pv-title">Proof of Inference</div>
+                                    <div class="pv-desc">RISC Zero zkVM · no hallucination · receipt sealed</div>
+                                </div>
+                                <span class="pv-badge badge-done">VERIFIED</span>
+                            </div>
+                            <div class="pv-step active" id="hero-step-3">
+                                <div class="pv-num running" id="hero-step-3-num">◎</div>
+                                <div class="pv-content">
+                                    <div class="pv-title">Proof of Rulebook</div>
+                                    <div class="pv-desc">Checking rulebook 0x9f3c...a721 · ≤2% risk · validating...</div>
+                                </div>
+                                <span class="pv-badge badge-run" id="hero-step-3-badge">RUNNING</span>
+                            </div>
+                        </div>
+
+                        <!-- ZK Receipt pending -->
+                        <div class="zk-receipt" style="margin-top:12px">
+                            <span class="zk-icon">⬡</span>
+                            <div>
+                                <div class="zk-label">ZK-SNARK Receipt</div>
+                                <div class="zk-hash" id="zk-hash-text">Awaiting final proof... 0x0000000000000000000000000000</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Scroll Indicator -->
-            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-                <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-                </svg>
+        <!-- Floating decorations -->
+        <div class="hero-float hero-float-1">
+            <div class="hf-label"><span class="live-dot"></span>Advisory Mode</div>
+            <div class="hf-value" style="color:#2DD4BF">Trade Approved ✓</div>
+            <div class="hf-sub">via Telegram · 2s ago</div>
+        </div>
+        <div class="hero-float hero-float-2">
+            <div class="hf-label">Engine B · Forex</div>
+            <div class="hf-value">EUR/USD</div>
+            <div class="hf-sub" style="color:#2DD4BF">ZK Anchored on 0G ⬡</div>
+        </div>
+    </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+    <div class="marquee-track" id="marquee">
+        <div class="marquee-item"><span class="mi-icon">⬡</span> ZK-SNARK Verified</div>
+        <div class="marquee-item"><span class="mi-icon">🔒</span> Non-Custodial Vaults</div>
+        <div class="marquee-item"><span class="mi-icon">⚡</span> RISC Zero zkVM</div>
+        <div class="marquee-item"><span class="mi-icon">🌐</span> 0G Blockchain Storage</div>
+        <div class="marquee-item"><span class="mi-icon">💱</span> OANDA Forex Integration</div>
+        <div class="marquee-item"><span class="mi-icon">🛡</span> AES-256 Keystore</div>
+        <div class="marquee-item"><span class="mi-icon">📈</span> ICT / SMC A+ Signals</div>
+        <div class="marquee-item"><span class="mi-icon">🔄</span> Uniswap V3 + GMX V2</div>
+        <div class="marquee-item"><span class="mi-icon">📱</span> Telegram Advisory Mode</div>
+        <div class="marquee-item"><span class="mi-icon">🏪</span> Strategy Marketplace</div>
+        <div class="marquee-item"><span class="mi-icon">🇳🇬</span> Built from Nigeria</div>
+        <!-- dupe for loop -->
+        <div class="marquee-item"><span class="mi-icon">⬡</span> ZK-SNARK Verified</div>
+        <div class="marquee-item"><span class="mi-icon">🔒</span> Non-Custodial Vaults</div>
+        <div class="marquee-item"><span class="mi-icon">⚡</span> RISC Zero zkVM</div>
+        <div class="marquee-item"><span class="mi-icon">🌐</span> 0G Blockchain Storage</div>
+        <div class="marquee-item"><span class="mi-icon">💱</span> OANDA Forex Integration</div>
+        <div class="marquee-item"><span class="mi-icon">🛡</span> AES-256 Keystore</div>
+        <div class="marquee-item"><span class="mi-icon">📈</span> ICT / SMC A+ Signals</div>
+        <div class="marquee-item"><span class="mi-icon">🔄</span> Uniswap V3 + GMX V2</div>
+        <div class="marquee-item"><span class="mi-icon">📱</span> Telegram Advisory Mode</div>
+        <div class="marquee-item"><span class="mi-icon">🏪</span> Strategy Marketplace</div>
+        <div class="marquee-item"><span class="mi-icon">🇳🇬</span> Built from Nigeria</div>
+    </div>
+</div>
+
+<!-- Intro Section -->
+<section style="padding:100px 0;text-align:center">
+    <div class="wrap">
+        <div class="section-eyebrow reveal" style="justify-content:center"><span style="display:none"></span>Verifiable AI Finance</div>
+        <h2 class="section-title reveal" style="max-width:700px;margin:0 auto 16px">
+            One infrastructure to<br><em>prove every decision</em>
+        </h2>
+        <p class="section-body reveal" style="margin:0 auto;text-align:center;max-width:560px">
+            Every platform asks you to trust a black-box AI. Aletheia forces the AI to mathematically prove it followed your exact strategy — before a single dollar moves.
+        </p>
+
+        <!-- 3 pillars -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px">
+            <div class="reveal reveal-d1" style="padding:28px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:24px;text-align:left">
+                <div style="font-size:2rem;margin-bottom:12px">⬡</div>
+                <div style="font-size:.9rem;font-weight:700;margin-bottom:8px;color:#FAFAF8">Zero-Knowledge Proofs</div>
+                <div style="font-size:.8rem;color:rgba(250,250,248,.45);line-height:1.6">RISC Zero zkVM generates mathematical proof that your strategy was followed — no trust required.</div>
             </div>
-        </section>
+            <div class="reveal reveal-d2" style="padding:28px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:24px;text-align:left">
+                <div style="font-size:2rem;margin-bottom:12px">🔒</div>
+                <div style="font-size:.9rem;font-weight:700;margin-bottom:8px;color:#FAFAF8">Non-Custodial Vaults</div>
+                <div style="font-size:.8rem;color:rgba(250,250,248,.45);line-height:1.6">Your funds never leave your control. Smart Contract Vaults ensure Aletheia never touches your money.</div>
+            </div>
+            <div class="reveal reveal-d3" style="padding:28px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:24px;text-align:left">
+                <div style="font-size:2rem;margin-bottom:12px">⚡</div>
+                <div style="font-size:.9rem;font-weight:700;margin-bottom:8px;color:#FAFAF8">Dual-Engine Power</div>
+                <div style="font-size:.8rem;color:rgba(250,250,248,.45);line-height:1.6">Trade DeFi (Ethereum, Solana) and TradFi (Forex) from one unified platform with unified proof.</div>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <!-- Features Section -->
-        <section id="features" class="py-24 relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div data-animate class="text-center mb-16">
-                    <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">
-                        Why <span class="text-gradient">Aletheia?</span>
-                    </h2>
-                    <p class="text-xl text-slate-400 max-w-2xl mx-auto">
-                        Most AI trading platforms ask you to trust them blindly. We built Aletheia to end that silence.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Feature 1 -->
-                    <div data-animate class="glass rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
-                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mb-6 glow">
-                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Zero-Knowledge Proofs</h3>
-                        <p class="text-slate-400">
-                            Every trade execution is verified via ZK-SNARKs using RISC Zero zkVM. Mathematical proof that your strategy was followed.
-                        </p>
+<!-- Proof Chain Feature Section -->
+<section id="proof" class="feat-section">
+    <div class="wrap">
+        <div class="feat-inner">
+            <div>
+                <div class="feat-tag">⬡ Core Technology</div>
+                <h2 class="feat-title">The <em>Triple Proof Chain</em></h2>
+                <p class="feat-body">Before Aletheia executes any trade, it forces the decision through three cryptographic verification layers. If any layer fails, execution is instantly aborted.</p>
+                <div class="feat-checks">
+                    <div class="feat-check">
+                        <div class="check-icon">✓</div>
+                        <span>Proof of Source — verifies market signals from multiple sources</span>
                     </div>
-
-                    <!-- Feature 2 -->
-                    <div data-animate class="glass rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
-                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent to-cyan-600 flex items-center justify-center mb-6 glow-accent">
-                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Non-Custodial Vaults</h3>
-                        <p class="text-slate-400">
-                            Your funds never leave your control. Smart Contract Vaults ensure Aletheia never holds your money.
-                        </p>
+                    <div class="feat-check">
+                        <div class="check-icon">✓</div>
+                        <span>Proof of Inference — confirms AI model execution without hallucination</span>
                     </div>
-
-                    <!-- Feature 3 -->
-                    <div data-animate class="glass rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
-                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Dual-Engine Power</h3>
-                        <p class="text-slate-400">
-                            Seamlessly trade both DeFi (Ethereum, Solana) and TradFi (Forex) from a single unified platform.
-                        </p>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div data-animate class="glass rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
-                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Advisory Mode</h3>
-                        <p class="text-slate-400">
-                            Toggle between full automation and human approval. The AI does the research, you make the final call.
-                        </p>
-                    </div>
-
-                    <!-- Feature 5 -->
-                    <div data-animate class="glass rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
-                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Natural Language Interface</h3>
-                        <p class="text-slate-400">
-                            Create strategies and query your portfolio using natural language. Powered by Google Gemini 1.5 Pro.
-                        </p>
-                    </div>
-
-                    <!-- Feature 6 -->
-                    <div data-animate class="glass rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
-                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Strategy Marketplace</h3>
-                        <p class="text-slate-400">
-                            Discover and subscribe to proven strategies from top traders. All performance metrics are 100% mathematically authentic.
-                        </p>
+                    <div class="feat-check">
+                        <div class="check-icon">✓</div>
+                        <span>Proof of Rulebook — validates strategy adherence before execution</span>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- How It Works Section -->
-        <section id="how-it-works" class="py-24 relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div data-animate class="text-center mb-16">
-                    <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">
-                        The <span class="text-gradient">Triple Proof Chain</span>
-                    </h2>
-                    <p class="text-xl text-slate-400 max-w-2xl mx-auto">
-                        Before Aletheia ever executes a trade, it forces it through our verification pipeline.
-                    </p>
+            <div class="feat-panel">
+                <div class="fp-header">
+                    <div class="fp-dots">
+                        <div class="fp-dot" style="background:#FF5F57"></div>
+                        <div class="fp-dot" style="background:#FFBC2E"></div>
+                        <div class="fp-dot" style="background:#28C840"></div>
+                    </div>
+                    <div class="fp-title">Triple Proof Pipeline</div>
                 </div>
-
-                <div class="relative">
-                    <!-- Connection Line -->
-                    <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-primary transform -translate-y-1/2 opacity-30"></div>
-
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <!-- Step 1 -->
-                        <div data-animate class="relative">
-                            <div class="glass rounded-2xl p-8 relative z-10">
-                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mx-auto mb-6 glow text-2xl font-bold text-white">
-                                    1
-                                </div>
-                                <h3 class="text-2xl font-semibold text-white mb-4 text-center">Proof of Source</h3>
-                                <p class="text-slate-400 text-center">
-                                    Confirms the market signal was real, verified across multiple sources (X, Telegram, price charts), and not manipulated.
-                                </p>
-                                <div class="mt-6 flex justify-center">
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Twitter/X</span>
-                                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Telegram</span>
-                                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Price Charts</span>
-                                    </div>
-                                </div>
+                <div class="fp-body">
+                    <div class="triple-proof">
+                        <div class="tp-step">
+                            <div class="tp-line"></div>
+                            <div class="tp-num">1</div>
+                            <div class="tp-content">
+                                <div class="tp-name">Proof of Source</div>
+                                <div class="tp-desc">Verifies market signal authenticity across X, Telegram, on-chain data</div>
                             </div>
+                            <span class="tp-status" style="background:rgba(45,212,191,.1);color:#2DD4BF;border:1px solid rgba(45,212,191,.2)">ACTIVE</span>
                         </div>
-
-                        <!-- Step 2 -->
-                        <div data-animate class="relative">
-                            <div class="glass rounded-2xl p-8 relative z-10">
-                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-accent to-cyan-600 flex items-center justify-center mx-auto mb-6 glow-accent text-2xl font-bold text-white">
-                                    2
-                                </div>
-                                <h3 class="text-2xl font-semibold text-white mb-4 text-center">Proof of Inference</h3>
-                                <p class="text-slate-400 text-center">
-                                    Confirms the correct AI model successfully mapped the market data without hallucinations or errors.
-                                </p>
-                                <div class="mt-6 flex justify-center">
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm">ICT/SMC</span>
-                                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm">Technical Analysis</span>
-                                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm">A+ Grading</span>
-                                    </div>
-                                </div>
+                        <div class="tp-step">
+                            <div class="tp-line"></div>
+                            <div class="tp-num">2</div>
+                            <div class="tp-content">
+                                <div class="tp-name">Proof of Inference</div>
+                                <div class="tp-desc">RISC Zero zkVM proves AI inference was executed correctly</div>
                             </div>
+                            <span class="tp-status" style="background:rgba(31,75,255,.1);color:#1F4BFF;border:1px solid rgba(31,75,255,.2)">PENDING</span>
                         </div>
-
-                        <!-- Step 3 -->
-                        <div data-animate class="relative">
-                            <div class="glass rounded-2xl p-8 relative z-10">
-                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white">
-                                    3
-                                </div>
-                                <h3 class="text-2xl font-semibold text-white mb-4 text-center">Proof of Rulebook</h3>
-                                <p class="text-slate-400 text-center">
-                                    Confirms your exact, custom trading strategy (the Rulebook) was followed flawlessly before execution.
-                                </p>
-                                <div class="mt-6 flex justify-center">
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">Custom Rules</span>
-                                        <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">Strategy Check</span>
-                                    </div>
-                                </div>
+                        <div class="tp-step">
+                            <div class="tp-num">3</div>
+                            <div class="tp-content">
+                                <div class="tp-name">Proof of Rulebook</div>
+                                <div class="tp-desc">Validates strategy rulebook compliance before execution</div>
                             </div>
+                            <span class="tp-status" style="background:var(--color-surface3);color:rgba(250,250,248,.25);border:1px solid var(--color-border)">WAITING</span>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-                <!-- Final Result -->
-                <div data-animate class="mt-16 glass rounded-2xl p-8 glow text-center">
-                    <h3 class="text-2xl font-semibold text-white mb-4">If all three layers pass...</h3>
-                    <p class="text-xl text-slate-300 mb-6">
-                        Aletheia generates a <span class="text-gradient font-semibold">Zero-Knowledge Proof (ZK-SNARK)</span> via the RISC Zero zkVM—a cryptographic wax seal verifying the math.
-                    </p>
-                    <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary to-accent rounded-xl">
-                        <svg class="w-6 h-6 text-white mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                        <span class="text-white font-semibold">Trade Executed</span>
+<!-- Dual Engine Feature Section -->
+<section id="engines" class="feat-section">
+    <div class="wrap">
+        <div class="feat-inner reverse">
+            <div>
+                <div class="feat-tag">💱 Dual Engine</div>
+                <h2 class="feat-title"><em>DeFi + TradFi</em>, unified</h2>
+                <p class="feat-body">Most platforms force you to choose between crypto or forex. Aletheia gives you both — with the same cryptographic proof standard applied to every trade, regardless of market.</p>
+                <div class="feat-checks">
+                    <div class="feat-check">
+                        <div class="check-icon">✓</div>
+                        <span>Ethereum, Solana, Base, Arbitrum — full DeFi support</span>
                     </div>
-                    <p class="text-slate-400 mt-4 text-sm">If any layer fails, execution is instantly aborted. Your funds do not move.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Waitlist Section -->
-        <section id="waitlist" class="py-24 relative">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div data-animate class="glass rounded-3xl p-8 sm:p-12 glow text-center">
-                    <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">
-                        Join the <span class="text-gradient">Waitlist</span>
-                    </h2>
-                    <p class="text-xl text-slate-400 mb-8">
-                        Be among the first to experience verifiable AI trading. We're onboarding users in Phase 10.
-                    </p>
-
-                    <form x-data="{ email: '', submitted: false }" @submit.prevent="submitted = true" class="max-w-md mx-auto">
-                        <div x-show="!submitted">
-                            <div class="flex flex-col sm:flex-row gap-4">
-                                <input 
-                                    type="email" 
-                                    x-model="email"
-                                    placeholder="Enter your email"
-                                    required
-                                    class="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
-                                >
-                                <button 
-                                    type="submit"
-                                    class="px-8 py-4 bg-gradient-to-r from-primary to-accent text-white rounded-xl font-semibold hover:opacity-90 transition-opacity"
-                                >
-                                    Join Now
-                                </button>
-                            </div>
-                        </div>
-                        <div x-show="submitted" x-transition class="text-green-400 font-semibold">
-                            ✓ You're on the list! We'll be in touch soon.
-                        </div>
-                    </form>
-
-                    <p class="text-slate-500 text-sm mt-6">
-                        No spam. Only product updates and launch announcements.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-12 border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row items-center justify-between">
-                    <div class="flex items-center space-x-2 mb-4 md:mb-0">
-                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                            <span class="text-white font-bold">A</span>
-                        </div>
-                        <span class="text-white font-semibold">Aletheia Finance</span>
+                    <div class="feat-check">
+                        <div class="check-icon">✓</div>
+                        <span>OANDA Forex integration for traditional markets</span>
                     </div>
-                    <p class="text-slate-500 text-sm">
-                        Built from Nigeria 🇳🇬 for the World.
-                    </p>
+                    <div class="feat-check">
+                        <div class="check-icon">✓</div>
+                        <span>Unified strategy execution across all markets</span>
+                    </div>
                 </div>
             </div>
-        </footer>
-    </body>
+            <div class="feat-panel">
+                <div class="fp-header">
+                    <div class="fp-dots">
+                        <div class="fp-dot" style="background:#FF5F57"></div>
+                        <div class="fp-dot" style="background:#FFBC2E"></div>
+                        <div class="fp-dot" style="background:#28C840"></div>
+                    </div>
+                    <div class="fp-title">Market Coverage</div>
+                </div>
+                <div class="fp-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div style="padding:16px;background:var(--color-surface2);border:1px solid var(--color-border);border-radius:12px;text-align:center">
+                        <div style="font-size:1.5rem;margin-bottom:8px">🔷</div>
+                        <div style="font-size:.8rem;font-weight:700;color:#FAFAF8">Ethereum</div>
+                        <div style="font-size:.65rem;color:rgba(250,250,248,.45)">DeFi Engine</div>
+                    </div>
+                    <div style="padding:16px;background:var(--color-surface2);border:1px solid var(--color-border);border-radius:12px;text-align:center">
+                        <div style="font-size:1.5rem;margin-bottom:8px">◎</div>
+                        <div style="font-size:.8rem;font-weight:700;color:#FAFAF8">Solana</div>
+                        <div style="font-size:.65rem;color:rgba(250,250,248,.45)">DeFi Engine</div>
+                    </div>
+                    <div style="padding:16px;background:var(--color-surface2);border:1px solid var(--color-border);border-radius:12px;text-align:center">
+                        <div style="font-size:1.5rem;margin-bottom:8px">💱</div>
+                        <div style="font-size:.8rem;font-weight:700;color:#FAFAF8">Forex</div>
+                        <div style="font-size:.65rem;color:rgba(250,250,248,.45)">TradFi Engine</div>
+                    </div>
+                    <div style="padding:16px;background:var(--color-surface2);border:1px solid var(--color-border);border-radius:12px;text-align:center">
+                        <div style="font-size:1.5rem;margin-bottom:8px">🌐</div>
+                        <div style="font-size:.8rem;font-weight:700;color:#FAFAF8">0G Network</div>
+                        <div style="font-size:.65rem;color:rgba(250,250,248,.45)">Storage Layer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section id="waitlist" class="cta-section">
+    <div class="cta-orb"></div>
+    <div class="cta-inner wrap">
+        <h2>Join the <em>Waitlist</em></h2>
+        <p>Be among the first to experience verifiable AI trading. We're onboarding users in Phase 10.</p>
+        <form class="cta-form">
+            <input type="email" placeholder="Enter your email" class="cta-input">
+            <button type="submit" class="btn-primary">Join Waitlist →</button>
+        </form>
+        <p class="cta-note">No spam. Only product updates and launch announcements.</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="wrap">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                        <polygon points="14,2 26,24 2,24" stroke="#1F4BFF" stroke-width="1.5" fill="none"/>
+                        <circle cx="14" cy="18" r="1.8" fill="#1F4BFF"/>
+                    </svg>
+                    <span>Aletheia<span style="color:#1F4BFF">.</span></span>
+                </div>
+                <p>The world's first Verifiable AI Trading Infrastructure. Cryptographic proof for every trade decision.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#proof">Proof Chain</a></li>
+                    <li><a href="#engines">Dual Engine</a></li>
+                    <li><a href="#tech">Architecture</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Aletheia Finance. All rights reserved.</p>
+            <a href="#">Built from Nigeria 🇳🇬 for the World</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Navigation scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Animate hero proof chain
+    const heroStep3 = document.getElementById('hero-step-3');
+    const heroStep3Num = document.getElementById('hero-step-3-num');
+    const heroStep3Badge = document.getElementById('hero-step-3-badge');
+    const zkHashText = document.getElementById('zk-hash-text');
+
+    setInterval(() => {
+        // Simulate running state
+        heroStep3.classList.add('active');
+        heroStep3Num.textContent = '◎';
+        heroStep3Badge.textContent = 'RUNNING';
+        heroStep3Badge.className = 'pv-badge badge-run';
+        zkHashText.textContent = 'Awaiting final proof... 0x0000000000000000000000000000';
+
+        // After delay, show verified
+        setTimeout(() => {
+            heroStep3.classList.remove('active');
+            heroStep3.classList.add('verified');
+            heroStep3Num.textContent = '✓';
+            heroStep3Num.className = 'pv-num done';
+            heroStep3Badge.textContent = 'VERIFIED';
+            heroStep3Badge.className = 'pv-badge badge-done';
+            zkHashText.textContent = '0x7f3a9c2d1e8b4f6a3c9d2e1f8b4a6c3d9e2f1a8b4c6d3e9f2a1b8c4d6e3f9';
+        }, 3000);
+
+        // Reset after another delay
+        setTimeout(() => {
+            heroStep3.classList.remove('verified');
+            heroStep3Num.textContent = '◎';
+            heroStep3Num.className = 'pv-num running';
+            heroStep3Badge.textContent = 'RUNNING';
+            heroStep3Badge.className = 'pv-badge badge-run';
+        }, 6000);
+    }, 7000);
+</script>
+
+</body>
 </html>
