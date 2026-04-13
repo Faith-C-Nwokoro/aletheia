@@ -801,7 +801,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 Aletheia Finance · Built by <a href="https://github.com/MaxCybOps" target="_blank">MaxCybOps</a></p>
+            <p>© 2026 Aletheia Finance · Built by <a href="https://github.com/MaxCybOps" target="_blank">STACKSVERSE</a></p>
             <span class="footer-flag">🇳🇬 Lagos, Nigeria → World</span>
         </div>
     </div>
@@ -894,7 +894,7 @@ document.getElementById('waitlist-form').addEventListener('submit',async(e)=>{
   btn.style.background='linear-gradient(135deg,#2DD4BF,#059669)';
   btn.style.color='white';
   if(succ)succ.style.display='inline';
-  setTimeout(()=>window.open('https://alethia.desensational.com.ng/public/','_blank'),800);
+  setTimeout(()=>window.open('','_blank'),800);
 });
 
 /* ── HAMBURGER ── */

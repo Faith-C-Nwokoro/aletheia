@@ -1988,10 +1988,36 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .nav-links,
     .nav-btn-wrap {
         display: none;
+    }
+
+    .chains-section {
+        padding: 60px 0;
+    }
+
+    .chains-grid {
+        display: block !important;
+    }
+
+    .chain-pill {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 10px !important;
+        padding: 12px 18px !important;
+        font-size: 0.82rem !important;
+    }
+
+    .chain-pill:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    .chain-pill.gold {
+        width: 100% !important;
+        max-width: 100% !important;
     }
 
     .hero h1 {
